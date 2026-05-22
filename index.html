@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TALHA + GURU VIP SERVICES</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: #050505; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; overflow-x: hidden; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 6px 100%; z-index: -1; }
+        #hacker-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.5s ease; }
+        .gate-btn { background: transparent; color: #ff0055; border: 2px solid #ff0055; padding: 20px 40px; font-size: 1.5rem; font-weight: bold; text-transform: uppercase; letter-spacing: 4px; border-radius: 8px; cursor: pointer; box-shadow: 0 0 15px rgba(255, 0, 85, 0.4); text-shadow: 0 0 5px rgba(255, 0, 85, 0.8); animation: pulse 1.5s infinite; }
+        .gate-btn:hover { background: #ff0055; color: #000; box-shadow: 0 0 30px #ff0055; }
+        #intro-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #030303; z-index: 9998; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.5s ease; }
+        .intro-text { font-size: 3.5rem; font-weight: 900; text-transform: uppercase; letter-spacing: 8px; position: absolute; opacity: 0; transform: scale(0.5); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        #word1 { color: #ff0055; text-shadow: 0 0 20px #ff0055, 0 0 40px #ff0055; }
+        #word2 { color: #00ff66; text-shadow: 0 0 20px #00ff66, 0 0 40px #00ff66; }
+        #word3 { color: #00ffff; text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff; }
+        #word4 { color: #ffaa00; text-shadow: 0 0 20px #ffaa00, 0 0 40px #ffaa00; }
+        .word-active { opacity: 1; transform: scale(1.2); }
+        .menu-trigger { position: fixed; top: 25px; right: 25px; width: 45px; height: 45px; background: rgba(10, 10, 10, 0.8); border: 1px solid #00ffff; border-radius: 50%; display: none; flex-direction: column; justify-content: center; align-items: center; gap: 4px; cursor: pointer; z-index: 1001; box-shadow: 0 0 10px rgba(0, 255, 255, 0.3); transition: all 0.3s ease; }
+        .menu-trigger:hover { box-shadow: 0 0 20px #00ffff; background: #00ffff; }
+        .menu-trigger span { width: 5px; height: 5px; background-color: #00ffff; border-radius: 50%; }
+        .menu-trigger:hover span { background-color: #000; }
+        .cyber-drawer { position: fixed; top: 0; right: -100%; width: 100%; max-width: 450px; height: 100%; background: rgba(5, 5, 5, 0.98); border-left: 2px solid #00ffff; z-index: 1000; box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8); transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1); padding: 40px 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 30px; }
+        .cyber-drawer.open { right: 0; }
+        .drawer-close { align-self: flex-end; background: transparent; border: none; color: #ff0055; font-size: 1.5rem; cursor: pointer; font-weight: bold; text-shadow: 0 0 10px #ff0055; }
+        .drawer-section { background: rgba(15, 15, 15, 0.7); border: 1px solid #333; border-radius: 10px; padding: 20px; }
+        .sec-title { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 1px solid rgba(0, 255, 102, 0.2); }
+        #about-sec .sec-title { color: #00ff66; text-shadow: 0 0 10px rgba(0, 255, 102, 0.3); }
+        #work-sec .sec-title { color: #ff0055; text-shadow: 0 0 10px rgba(255, 0, 85, 0.3); }
+        .p-text { font-size: 0.95rem; color: #ccc; line-height: 1.6; margin-bottom: 10px; text-align: justify; }
+        .highlight-msg { color: #fff; font-weight: bold; border-left: 3px solid #00ffff; padding-left: 10px; margin: 15px 0 5px 0; }
+        .license-card { background: linear-gradient(135deg, rgba(20,20,20,0.9), rgba(5,5,5,0.9)); border: 2px solid #ffaa00; border-radius: 12px; padding: 20px; position: relative; box-shadow: 0 0 15px rgba(255, 170, 0, 0.15); overflow: hidden; }
+        .license-card::after { content: "VERIFIED"; position: absolute; bottom: 10px; right: -15px; background: #ff0055; color: #fff; font-size: 0.6rem; font-weight: bold; padding: 3px 20px; transform: rotate(-15deg); letter-spacing: 1px; }
+        .lic-header { text-align: center; font-size: 0.8rem; letter-spacing: 2px; color: #ffaa00; text-transform: uppercase; font-weight: 800; margin-bottom: 15px; border-bottom: 1px dashed rgba(255,170,0,0.3); padding-bottom: 8px; }
+        .lic-body { display: flex; gap: 15px; align-items: center; }
+        .lic-avatar { width: 75px; height: 75px; border: 2px solid #00ffff; border-radius: 8px; background: #111; display: flex; justify-content: center; align-items: center; position: relative; box-shadow: 0 0 10px rgba(0, 255, 255, 0.2); }
+        .lic-avatar svg { width: 45px; height: 45px; fill: #00ffff; filter: drop-shadow(0 0 5px #00ffff); }
+        .lic-avatar::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: #00ffff; animation: scanLine 2s linear infinite; }
+        .lic-details { display: flex; flex-direction: column; gap: 4px; }
+        .lic-name { font-size: 1.1rem; font-weight: 800; color: #fff; letter-spacing: 1px; }
+        .lic-title { font-size: 0.75rem; color: #00ffff; font-weight: 600; text-transform: uppercase; }
+        .lic-id { font-family: monospace; font-size: 0.7rem; color: #777; margin-top: 5px; }
+        .main-content { opacity: 0; transform: scale(0.9); transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); width: 100%; max-width: 800px; display: none; }
+        .container { width: 100%; background: rgba(10, 10, 10, 0.8); border: 2px solid #00ffff; border-radius: 16px; padding: 40px 20px; text-align: center; box-shadow: 0 0 20px rgba(0, 255, 255, 0.2), inset 0 0 15px rgba(0, 255, 255, 0.1); animation: borderPulse 4s infinite alternate; }
+        h1 { font-size: 2.5rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; font-weight: 800; color: #fff; text-shadow: 0 0 5px #fff, 0 0 10px #ff007f, 0 0 20px #ff007f; animation: neonPink 2s infinite alternate; }
+        h1 span { color: #00ffff; text-shadow: 0 0 5px #fff, 0 0 10px #00ffff, 0 0 20px #00ffff; animation: neonCyan 1.5s infinite alternate; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 35px; }
+        .card { background: rgba(20, 20, 20, 0.6); border: 1px solid #333; border-radius: 12px; padding: 25px 20px; transition: all 0.4s ease; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 10px; }
+        .card:nth-child(1) { border-color: #ff0055; }
+        .card:nth-child(1):hover { box-shadow: 0 0 15px rgba(255, 0, 85, 0.4); transform: translateY(-5px); }
+        .card:nth-child(1) .price { color: #ff0055; text-shadow: 0 0 10px rgba(255, 0, 85, 0.5); }
+        .card:nth-child(2) { border-color: #00ff66; }
+        .card:nth-child(2):hover { box-shadow: 0 0 15px rgba(0, 255, 102, 0.4); transform: translateY(-5px); }
+        .card:nth-child(2) .price { color: #00ff66; text-shadow: 0 0 10px rgba(0, 255, 102, 0.5); }
+        .card:nth-child(3) { border-color: #9900ff; }
+        .card:nth-child(3):hover { box-shadow: 0 0 15px rgba(153, 0, 255, 0.4); transform: translateY(-5px); }
+        .card:nth-child(3) .price { color: #9900ff; text-shadow: 0 0 10px rgba(153, 0, 255, 0.5); }
+        .card:nth-child(4) { border-color: #ffaa00; }
+        .card:nth-child(4):hover { box-shadow: 0 0 15px rgba(255, 170, 0, 0.4); transform: translateY(-5px); }
+        .card:nth-child(4) .price { color: #ffaa00; text-shadow: 0 0 10px rgba(255, 170, 0, 0.5); }
+        .card h3 { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; }
+        .price { font-size: 1.8rem; font-weight: bold; }
+        .badge { display: inline-block; font-size: 0.75rem; padding: 3px 8px; background: rgba(255,255,255,0.1); border-radius: 4px; text-transform: uppercase; }
+        .info-trigger-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 6px 15px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease; margin-top: 5px; }
+        .card:nth-child(1) .info-trigger-btn:hover { background: #ff0055; border-color: #ff0055; box-shadow: 0 0 10px #ff0055; }
+        .card:nth-child(2) .info-trigger-btn:hover { background: #00ff66; border-color: #00ff66; box-shadow: 0 0 10px #00ff66; color: #000; }
+        .card:nth-child(3) .info-trigger-btn:hover { background: #9900ff; border-color: #9900ff; box-shadow: 0 0 10px #9900ff; }
+        .card:nth-child(4) .info-trigger-btn:hover { background: #ffaa00; border-color: #ffaa00; box-shadow: 0 0 10px #ffaa00; color: #000; }
+        .service-details-panel { grid-column: 1 / -1; background: rgba(15, 15, 15, 0.95); border: 1px solid #00ffff; border-radius: 10px; padding: 20px; text-align: left; display: none; box-shadow: 0 0 15px rgba(0, 255, 255, 0.1); animation: fadeIn 0.4s ease forwards; }
+        .details-title { font-weight: bold; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .details-text { color: #ddd; font-size: 0.95rem; line-height: 1.5; }
+        .payment-notice { background: rgba(255, 234, 0, 0.05); border: 1px dashed #ffea00; border-radius: 8px; padding: 15px; margin-bottom: 35px; color: #ffea00; text-shadow: 0 0 5px rgba(255, 234, 0, 0.2); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; animation: pulse 2s infinite; }
+        .action-buttons-group { display: flex; flex-direction: column; align-items: center; gap: 15px; margin-bottom: 25px; width: 100%; }
+        .btn-link { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: transparent; text-decoration: none; padding: 15px 35px; font-size: 1.1rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; border-radius: 50px; transition: all 0.3s ease; width: 100%; max-width: 340px; }
+        .btn-link:hover { transform: scale(1.05); }
+        .btn-link svg { width: 24px; height: 24px; fill: currentColor; }
+        .whatsapp-btn { color: #25d366; border: 2px solid #25d366; box-shadow: 0 0 10px rgba(37, 211, 102, 0.2); }
+        .whatsapp-btn:hover { background: #25d366; color: #000; box-shadow: 0 0 25px #25d366; }
+        .channel-btn { color: #00ffff; border: 2px solid #00ffff; box-shadow: 0 0 10px rgba(0, 255, 255, 0.2); text-shadow: 0 0 5px rgba(0, 255, 255, 0.3); }
+        .channel-btn:hover { background: #00ffff; color: #000; box-shadow: 0 0 25px #00ffff; text-shadow: none; }
+        .bottom-section { display: flex; flex-direction: column; gap: 20px; margin-top: 15px; }
+        .promo-box { background: rgba(20, 20, 20, 0.4); border: 1px dashed #00ffff; padding: 20px; border-radius: 12px; box-shadow: 0 0 15px rgba(0, 255, 255, 0.05); }
+        .promo-title { font-size: 1.3rem; font-weight: 800; letter-spacing: 2px; margin-bottom: 12px; }
+        .bot-box .promo-title { color: #00ff66; text-shadow: 0 0 8px #00ff66; }
+        .bot-link { display: inline-block; color: #ffaa00; font-size: 1.2rem; font-weight: bold; text-decoration: none; text-shadow: 0 0 5px #ffaa00; border: 1px solid #ffaa00; padding: 8px 20px; border-radius: 6px; transition: all 0.3s ease; }
+        .bot-link:hover { background: #ffaa00; color: #000; box-shadow: 0 0 15px #ffaa00; }
+        .zara-box { border-color: #ff00ff; box-shadow: 0 0 15px rgba(255, 0, 255, 0.05); }
+        .zara-box .promo-title { color: #ff00ff; text-shadow: 0 0 8px #ff00ff; }
+        .zara-btn-group { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 10px; }
+        .zara-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: #00ffff; border: 1px solid #00ffff; text-decoration: none; padding: 10px 25px; border-radius: 6px; font-weight: bold; transition: all 0.3s ease; text-shadow: 0 0 5px #00ffff; width: 100%; max-width: 260px; }
+        .zara-whatsapp:hover { background: #00ffff; color: #000; box-shadow: 0 0 15px #00ffff; }
+        .zara-whatsapp svg { width: 18px; height: 18px; fill: currentColor; }
+        .zara-web-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: #ffaa00; border: 1px solid #ffaa00; text-decoration: none; padding: 10px 25px; border-radius: 6px; font-weight: bold; transition: all 0.3s ease; text-shadow: 0 0 5px #ffaa00; width: 100%; max-width: 260px; }
+        .zara-web-btn:hover { background: #ffaa00; color: #000; box-shadow: 0 0 15px #ffaa00; }
+        @keyframes scanLine { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes borderPulse { 0% { border-color: #00ffff; box-shadow: 0 0 20px rgba(0, 255, 102, 0.2); } 50% { border-color: #ff00ff; box-shadow: 0 0 20px rgba(255, 0, 255, 0.2); } 100% { border-color: #00ffff; box-shadow: 0 0 20px rgba(0, 255, 255, 0.2); } }
+        @keyframes neonPink { from { text-shadow: 0 0 5px #fff, 0 0 10px #ff007f; } to { text-shadow: 0 0 7px #fff, 0 0 20px #ff007f; } }
+        @keyframes neonCyan { from { text-shadow: 0 0 5px #fff, 0 0 10px #00ffff; } to { text-shadow: 0 0 7px #fff, 0 0 20px #00ffff; } }
+        @keyframes pulse { 0% { opacity: 0.7; } 50% { opacity: 1; } 100% { opacity: 0.7; } }
+        @media (max-width: 480px) { .intro-text { font-size: 2.2rem; letter-spacing: 4px; } h1 { font-size: 1.8rem; } .price { font-size: 1.5rem; } .promo-title { font-size: 1.1rem; } .cyber-drawer { max-width: 85%; } }
+    </style>
+</head>
+<body>
+
+    <div id="hacker-overlay">
+        <button class="gate-btn" onclick="startIntro()">[ ENTER SYSTEM ]</button>
+    </div>
+
+    <div id="intro-container">
+        <div id="word1" class="intro-text">TALHA</div>
+        <div id="word2" class="intro-text">GURU</div>
+        <div id="word3" class="intro-text">VIP SERVICE</div>
+        <div id="word4" class="intro-text">DIGITAL HUB</div>
+    </div>
+
+    <div class="menu-trigger" id="menu-btn" onclick="toggleDrawer()">
+        <span></span><span></span><span></span>
+    </div>
+
+    <div class="cyber-drawer" id="side-drawer">
+        <button class="drawer-close" onclick="toggleDrawer()">[ X CLOSE ]</button>
+        <div class="drawer-section" id="about-sec">
+            <div class="sec-title">👑 ABOUT ME</div>
+            <p class="p-text">Cyber world ka wo be-taaj badshah jiske likhe hue code aur banaye hue web system bade-bade servers ko hila dete hain.</p>
+            <p class="p-text">GURU sirf website nahi banata, wo internet par aapka digital empire khada karta hai. Heavy customization aur bypass layouts ka maahir!</p>
+            <div class="highlight-msg">"Coding style absolute, logic dangerous!"</div>
+        </div>
+        <div class="drawer-section" id="work-sec">
+            <div class="sec-title">💼 WORK DETAILS</div>
+            <p class="p-text">✓ High-Tier WhatsApp Exploit Development<br>✓ Premium Crash Bot Setup & Custom Configurations<br>✓ Next-Gen Full-Stack Web Applications<br>✓ Advanced Script Bypass Frameworks</p>
+        </div>
+        <div class="license-card">
+            <div class="lic-header">MAIN CORE DEVELOPER LICENSE</div>
+            <div class="lic-body">
+                <div class="lic-avatar">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                </div>
+                <div class="lic-details">
+                    <div class="lic-name">GURU CH</div>
+                    <div class="lic-title">Senior Web Developer</div>
+                    <div class="lic-id">LIC-ID: #GR99X-2026-OK</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="heavy-cyber-track" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="main-content" id="main-panel">
+        <div class="container">
+            <h1>TALHA + GURU <span>VIP SERVICE</span></h1>
+            <div class="services-grid">
+                <div class="card">
+                    <h3>WhatsApp Permanent Ban</h3>
+                    <div class="price">Rs. 2,000</div>
+                    <span class="badge">Permanent</span>
+                    <button class="info-trigger-btn" onclick="showServiceDetails('ban-perm', '#ff0055')">View Details</button>
+                </div>
+                <div class="card">
+                    <h3>WhatsApp Ban Method</h3>
+                    <div class="price">Rs. 3,500</div>
+                    <span class="badge">Method</span>
+                    <button class="info-trigger-btn" onclick="showServiceDetails('ban-method', '#00ff66')">View Details</button>
+                </div>
+                <div class="card">
+                    <h3>WhatsApp Crash Bug Bot</h3>
+                    <div class="price">Rs. 4,000</div>
+                    <span class="badge">Lifetime Access</span>
+                    <button class="info-trigger-btn" onclick="showServiceDetails('bot-crash', '#9900ff')">View Details</button>
+                </div>
+                <div class="card">
+                    <h3>Web Developing</h3>
+                    <div class="price">Rs. 3,000</div>
+                    <span class="badge">Custom Design</span>
+                    <button class="info-trigger-btn" onclick="showServiceDetails('web-dev', '#ffaa00')">View Details</button>
+                </div>
+                <div class="service-details-panel" id="details-box">
+                    <div class="details-title" id="details-title"></div>
+                    <div class="details-text" id="details-text"></div>
+                </div>
+            </div>
+
+            <div class="payment-notice">⚡ Payment First — EasyPaisa / JazzCash Available ⚡</div>
+
+            <div class="action-buttons-group">
+                <a href="https://wa.me/923121433842" target="_blank" class="btn-link whatsapp-btn">
+                    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.966 0c3.178.001 6.169 1.24 8.419 3.496 2.25 2.256 3.487 5.252 3.486 8.43-.004 6.612-5.34 11.96-11.909 11.96-1.996-.001-3.956-.5-5.707-1.45L0 24zm6.59-4.846c1.66.986 3.296 1.484 4.81 1.484 5.337 0 9.68-4.321 9.684-9.625.002-2.57-1.002-4.986-2.83-6.81-1.827-1.826-4.253-2.832-6.824-2.833-5.344 0-9.685 4.321-9.689 9.626-.001 1.585.437 3.125 1.269 4.498L1.92 22.112l4.727-1.238zm11.332-4.894c-.272-.137-1.614-.796-1.863-.887-.25-.09-.432-.137-.613.137-.182.273-.705.887-.863 1.068-.159.182-.318.205-.59.069-.272-.137-1.15-.424-2.19-1.353-.809-.721-1.355-1.613-1.514-1.886-.16-.272-.017-.42.119-.556.124-.122.272-.318.408-.477.136-.16.182-.273.272-.455.09-.182.046-.341-.023-.477-.069-.136-.613-1.477-.84-2.023-.222-.534-.447-.463-.613-.472-.159-.008-.341-.009-.523-.009s-.477.068-.727.341c-.25.272-.954.932-.954 2.273 0 1.341.977 2.636 1.114 2.818.137.182 1.922 2.934 4.659 4.116.65.281 1.157.449 1.554.576.653.207 1.248.178 1.717.108.523-.078 1.614-.659 1.841-1.295.227-.636.227-1.182.159-1.295-.068-.113-.25-.182-.523-.318z"/></svg>
+                    Contact on WhatsApp
+                </a>
+                <a href="https://whatsapp.com/channel/0029VbChwtI1t90e6rO7lA3H" target="_blank" class="btn-link channel-btn">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    WhatsApp Support Channel
+                </a>
+            </div>
+
+            <div class="bottom-section">
+                <div class="promo-box bot-box">
+                    <div class="promo-title">⚡ MD + BUG BOT FREE ⚡</div>
+                    <p style="color: #bbb; font-size: 0.9rem; margin-bottom: 12px;">MD + BUG BOT Jo Free Hai Usme 500+ Commands Hain, Use Karein Bahut Lajawab Hai!</p>
+                    <a href="https://t.me/talhamd_bot" target="_blank" class="bot-link">@talhamd_bot</a>
+                </div>
+                <div class="promo-box zara-box">
+                    <div class="promo-title">📚 ZARA CH AIOU SERVICE 📚</div>
+                    <div class="zara-btn-group">
+                        <a href="https://wa.me/923016041197" target="_blank" class="zara-whatsapp">
+                            <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.966 0c3.178.001 6.169 1.24 8.419 3.496 2.25 2.256 3.487 5.252 3.486 8.43-.004 6.612-5.34 11.96-11.909 11.96-1.996-.001-3.956-.5-5.707-1.45L0 24zm6.59-4.846c1.66.986 3.296 1.484 4.81 1.484 5.337 0 9.68-4.321 9.684-9.625.002-2.57-1.002-4.986-2.83-6.81-1.827-1.826-4.253-2.832-6.824-2.833-5.344 0-9.685 4.321-9.689 9.626-.001 1.585.437 3.125 1.269 4.498L1.92 22.112l4.727-1.238zm11.332-4.894c-.272-.137-1.614-.796-1.863-.887-.25-.09-.432-.137-.613.137-.182.273-.705.887-.863 1.068-.159.182-.318.205-.59.069-.272-.137-1.15-.424-2.19-1.353-.809-.721-1.355-1.613-1.514-1.886-.16-.272-.017-.42.119-.556.124-.122.272-.318.408-.477.136-.16.182-.273.272-.455.09-.182.046-.341-.023-.477-.069-.136-.613-1.477-.84-2.023-.222-.534-.447-.463-.613-.472-.159-.008-.341-.009-.523-.009s-.477.068-.727.341c-.25.272-.954.932-.954 2.273 0 1.341.977 2.636 1.114 2.818.137.182 1.922 2.934 4.659 4.116.65.281 1.157.449 1.554.576.653.207 1.248.178 1.717.108.523-.078 1.614-.659 1.841-1.295.227-.636.227-1.182.159-1.295-.068-.113-.25-.182-.523-.318z"/></svg>
+                            WhatsApp Message
+                        </a>
+                        <a href="https://zarachaiou195.github.io/Aiou-Studio-Center/" target="_blank" class="zara-web-btn">🌐 Visit Web Studio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const detailsData = {
+            'ban-perm': { title: '🛑 WhatsApp Permanent Ban Details', text: 'WhatsApp Permanent Ban ki service full guarantee ke sath provide ki jati hai. Target number ko 100% permanently ban kiya jayega without any failure.' },
+            'ban-method': { title: '⚡ WhatsApp Ban Method Details', text: 'WhatsApp ban karne wale sabse best aur high-tier sources aapko diye jayenge jo bilkul confirm honge aur work karenge. Market me koi scam nahi, yeh TALHA x GURU ka absolute real and tested market method hai!' },
+            'bot-crash': { title: '☣️ Bug Bot Crash Details', text: 'Without number pairing premium crash method! iPhone aur Android dono WhatsApp crash kiye ja sakte hain. Isme aapka real number link nahi hoga aur victim ko maloom bhi nahi padega ke kisne crash kiya.' },
+            'web-dev': { title: '🌐 Custom Web Development', text: 'High-tech custom web design, clean UI infrastructure, and bypass panels built directly by GURU. Absolute layout stability and fast configurations.' }
+        };
+
+        function showServiceDetails(serviceKey, colorCode) {
+            const dBox = document.getElementById('details-box');
+            if (!detailsData[serviceKey]) return;
+            
+            document.getElementById('details-title').innerHTML = detailsData[serviceKey].title;
+            document.getElementById('details-title').style.color = colorCode;
+            document.getElementById('details-text').innerHTML = detailsData[serviceKey].text;
+            dBox.style.borderColor = colorCode;
+            dBox.style.boxShadow = `0 0 15px ${colorCode}44`;
+            dBox.style.display = 'block';
+            dBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function startIntro() {
+            // Hide intro screen layout layer overlay safely
+            document.getElementById('hacker-overlay').style.opacity = '0';
+            setTimeout(() => { 
+                document.getElementById('hacker-overlay').style.display = 'none'; 
+            }, 500);
+            
+            document.getElementById('intro-container').style.display = 'flex';
+            const w = [document.getElementById('word1'), document.getElementById('word2'), document.getElementById('word3'), document.getElementById('word4')];
+            let d = 200;
+            
+            w.forEach((x) => {
+                setTimeout(() => { x.classList.add('word-active'); }, d);
+                setTimeout(() => { x.classList.remove('word-active'); x.style.opacity = '0'; x.style.transform = 'scale(2)'; }, d + 1000);
+                d += 1200;
+            });
+            
+            setTimeout(() => {
+                document.getElementById('intro-container').style.opacity = '0';
+                setTimeout(() => { 
+                    document.getElementById('intro-container').style.display = 'none'; 
+                }, 500);
+                
+                document.getElementById('main-panel').style.display = 'block';
+                document.getElementById('menu-btn').style.display = 'flex';
+                
+                setTimeout(() => { 
+                    document.getElementById('main-panel').style.opacity = '1'; 
+                    document.getElementById('main-panel').style.transform = 'scale(1)'; 
+                }, 50);
+            }, d);
+            
+            try { document.getElementById('heavy-cyber-track').play(); } catch(e){}
+        }
+
+        function toggleDrawer() { 
+            document.getElementById('side-drawer').classList.toggle('open'); 
+        }
+    </script>
+</body>
+</html>
